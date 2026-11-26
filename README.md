@@ -11,6 +11,8 @@ For a coil design you enter yourself, coilsim calculates:
 
 You can use it through a browser GUI or from Python scripts.
 
+easiest way to install: pip install coilsim-1.4.0-py3-none-any.whl, then coilsim-gui (or coilsim-dual-gui for two coils). OR: change run_example.py for your own coil. 
+
 ## Default settings
 
 The defaults reproduce the measured laboratory coil (6 layers × 10 turns, MR24 Cu-NbTi) best:
