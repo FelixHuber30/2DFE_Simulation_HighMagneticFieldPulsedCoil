@@ -1,0 +1,3 @@
+key,shape,width_mm,height_mm,edge_radius_mm,t_ins_um,source (details: SOURCES.txt)
+mr24,round,1.25,1.25,,25,"Supercon MR24 (Cu:NbTi 7:1), round, Kapton 25 um per side"
+flat_153x085,flat,1.53,0.85,0.85,25,"Excel: flat wire 1.53 x 0.85 mm, wide side along z, short sides curved with edge_radius; insulation 25 um"

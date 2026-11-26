@@ -1,0 +1,28 @@
+resistance check: reference 6.90 mOhm at 77 K, leads 2.50 mOhm, coil R(293 K) in the heating 34.71 mOhm; end of the pulse computed from the MEASURED current (adiabatic, magnetoresistance)
+  diff = R_after / R_end(model) - 1 (median +11.0 %); trend = upper quantile line of diff over V0 per series of shots (new series where R before drops); readings more than 5.0 % below the trend are taken as late (the coil had already cooled) and replaced by the trend value
+    V0 | R before -> T0      | model end: T, R        | R after   (diff)   trend  status | T0 implied by R after | R after used
+    750 |  7.50 mOhm ->  81.3 K |  90.0 K,  8.72 mOhm |  9.10 mOhm ( +4.4 %)  +5.0 % ok    |   83.7 K              |  9.10 mOhm
+    800 |  7.40 mOhm ->  80.6 K |  90.5 K,  8.79 mOhm |  9.30 mOhm ( +5.8 %)  +5.8 % ok    |   83.8 K              |  9.30 mOhm
+    850 |  7.50 mOhm ->  81.3 K |  92.6 K,  9.09 mOhm |  9.70 mOhm ( +6.7 %)  +6.7 % ok    |   85.2 K              |  9.70 mOhm
+    900 |  7.60 mOhm ->  82.0 K |  94.9 K,  9.42 mOhm | 10.00 mOhm ( +6.2 %)  +7.5 % ok    |   85.7 K              | 10.00 mOhm
+    950 |  7.60 mOhm ->  82.0 K |  96.5 K,  9.64 mOhm | 10.40 mOhm ( +7.9 %)  +8.4 % ok    |   86.8 K              | 10.40 mOhm
+   1000 |  7.60 mOhm ->  82.0 K |  98.2 K,  9.88 mOhm | 10.90 mOhm (+10.4 %)  +9.2 % ok    |   88.3 K              | 10.90 mOhm
+   1050 |  7.80 mOhm ->  83.4 K | 101.7 K, 10.36 mOhm | 11.20 mOhm ( +8.1 %) +10.1 % ok    |   88.5 K              | 11.20 mOhm
+   1100 |  8.20 mOhm ->  86.3 K | 107.0 K, 11.11 mOhm | 12.40 mOhm (+11.6 %) +11.0 % ok    |   93.8 K              | 12.40 mOhm
+   1150 |  8.60 mOhm ->  89.1 K | 112.6 K, 11.90 mOhm | 12.90 mOhm ( +8.4 %) +11.8 % ok    |   94.9 K              | 12.90 mOhm
+   1200 |  8.90 mOhm ->  91.3 K | 117.7 K, 12.60 mOhm | 13.40 mOhm ( +6.3 %) +12.7 % late  |   95.7 K              | 14.20 mOhm
+   1200 |  9.20 mOhm ->  93.4 K | 120.3 K, 12.98 mOhm | 13.50 mOhm ( +4.0 %) +12.7 % late  |   96.3 K              | 14.62 mOhm
+   1250 |  8.90 mOhm ->  91.3 K | 120.1 K, 12.95 mOhm | 14.70 mOhm (+13.5 %) +13.5 % ok    |  100.8 K              | 14.70 mOhm
+   1300 |  9.50 mOhm ->  95.5 K | 128.4 K, 14.11 mOhm | 15.00 mOhm ( +6.3 %) +14.4 % late  |  100.3 K              | 16.13 mOhm
+   1350 |  9.70 mOhm ->  97.0 K | 133.1 K, 14.77 mOhm | 15.50 mOhm ( +4.9 %) +15.2 % late  |  100.8 K              | 17.02 mOhm
+   1400 |  7.10 mOhm ->  78.4 K | 111.5 K, 11.74 mOhm | 14.40 mOhm (+22.7 %) +27.1 % ok    |   92.3 K              | 14.40 mOhm
+   1450 |  7.10 mOhm ->  78.4 K | 114.3 K, 12.13 mOhm | 15.20 mOhm (+25.3 %) +27.0 % ok    |   94.2 K              | 15.20 mOhm
+   1500 |  7.10 mOhm ->  78.4 K | 117.2 K, 12.54 mOhm | 15.90 mOhm (+26.8 %) +26.8 % ok    |   95.3 K              | 15.90 mOhm
+   1550 |  7.30 mOhm ->  79.9 K | 122.3 K, 13.25 mOhm | 17.30 mOhm (+30.5 %) +26.7 % ok    |   99.7 K              | 17.30 mOhm
+   1600 |  7.30 mOhm ->  79.9 K | 125.5 K, 13.71 mOhm | 16.80 mOhm (+22.6 %) +26.5 % ok    |   94.8 K              | 16.80 mOhm
+   1650 |  7.10 mOhm ->  78.4 K | 126.8 K, 13.88 mOhm | 17.30 mOhm (+24.6 %) +26.4 % ok    |   94.6 K              | 17.30 mOhm
+   1700 |  7.20 mOhm ->  79.1 K | 131.4 K, 14.53 mOhm | 16.80 mOhm (+15.6 %) +26.2 % late  |   89.7 K              | 18.34 mOhm
+   1750 |  7.10 mOhm ->  78.4 K | 133.9 K, 14.88 mOhm | 17.30 mOhm (+16.3 %) +26.1 % late  |   89.5 K              | 18.76 mOhm
+   1800 |  7.20 mOhm ->  79.1 K | 138.8 K, 15.57 mOhm | 19.60 mOhm (+25.9 %) +25.9 % ok    |   97.0 K              | 19.60 mOhm
+   1850 |  7.20 mOhm ->  79.1 K | 142.8 K, 16.13 mOhm | 19.90 mOhm (+23.4 %) +25.8 % ok    |   95.5 K              | 19.90 mOhm
+   1900 |  7.20 mOhm ->  79.1 K | 144.9 K, 16.42 mOhm |    -                    -    -     |     -                 | -

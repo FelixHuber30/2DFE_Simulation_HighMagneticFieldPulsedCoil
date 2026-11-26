@@ -1,0 +1,143 @@
+SOURCES OF THE MATERIAL DATABASE (coilsim/data/*.csv)
+=====================================================
+Per CSV row: which value comes from where.  EST. = estimated (no measurement found)
+Temperatures as in the source; the model is at 77 K.
+Full references and links at the end (keys in [brackets])
+
+conductors.csv
+--------------
+cu_nbti  (Supercon MR24, Cu:NbTi 7:1, round 1.25 mm)
+    stress-strain law       yield points / slopes: from excel file (120 GPa) (multilinear law, 9 points, nu 0.35); elastic start E = 120 GPa
+                            
+    elong_break 3.8 %       [lu2025] Cu/NbTi wire tensile tests at 77 K: strain at failure 3.8-3.9 %
+    density 8590            EST. from Cu (8960) and NbTi (~6000) at 7:1 by volume
+    rho293 19.46 nOhm m     EST.: copper (17.2 nOhm m) carrying the current in 7/8 of the wire area (NbTi adds ~nothing)
+    rho77/rho293 0.127      EST. (copper RRR-like ratio).  first reading on the lab coil: 43.61 mOhm (300 K), 4.36 mOhm (77 K)
+                            -> rho77/rho293 ~ 0.103; used now: 6.9 mOhm at 77 K incl. 2.5 mOhm leads (coil 4.4 mOhm)
+    cp 385                  copper at 293 K (standard value; c_p(T) curve of copper in circuit.py)
+    contraction 0.29 %      EST.: copper 0.302 % [nbs29] and NbTi ~0.17 %, stiffness-weighted
+    wire / filaments        [supercon-mr24]
+cu_nbti_rom                  check of the group's tensile curve against the rule of mixtures.  In the Cu/NbTi strands of [lu2025]
+                            (non-Cu fraction 0.38) the curve is linear with 33 GPa between 250 and 800 MPa (up to about 1.9 % strain):
+                            the NbTi stays elastic there and contributes about 75-85 GPa x its area fraction.  For MR24 (NbTi 1/8)
+                            that is a slope of at least 9-10 GPa as long as the NbTi is elastic.  The group's curve has 9.2 and
+                            7.9 GPa up to 1.4 % strain (consistent) and 2.6 ... 0.2 GPa above (too soft).  cu_nbti_rom keeps the
+                            group's curve up to 1.4 % and continues with 10.4 GPa to 1.9 % (344 MPa) and 4.8 GPa to 3.8 % (435 MPa).
+                            The two laws give identical results as long as the hoop strain of the copper stays below 1.4 %
+                            (the 45 T analysis without rest state: 1.32 %).
+cu_nbti_meas                 as cu_nbti, but rho77/rho293 = 0.1027: MEASURED on the lab coil (43.61 mOhm at 300 K, 4.36 mOhm at 77 K,
+                            converted from 300 K to 293 K).  The leads are part of this measurement.
+    NOTE on elong_break     [lu2025] tested 1.065 mm strands with Cu/non-Cu 1.6-1.7 and a tensile strength of about 1 GPa; MR24 is 7:1
+                            and much softer.  3.8 % is therefore NOT a value of a similar wire; a copper-rich wire is expected to
+                            be more ductile, so the value is probably conservative.  Replace it by a tensile test of MR24 if possible.
+glidcop_al15, glidcop_al60
+    E, yield, break, rho    [han2018] (77 K); hardening 1.5 GPa EST.; contraction 0.30 % EST. (as copper)
+cunb  (Cu-18Nb)
+    yield, rho              [blaschke2024]; hardening 2 GPa, contraction 0.28 % EST.
+cuag  (Cu-7Ag-Zr)
+    yield, rho              [gaganov2006], [freudenberger2010] (room temperature); 77 K values, hardening, contraction EST.
+
+
+fibres.csv   (fibre values; the composite stiffness and hoop strength are CALCULATED in materials.py with Stycast 1266 at vf:
+              rule of mixtures [E1], Halpin-Tsai [halpin1976] [E2], Chamis [chamis1983] [G23]; eta_t, Y_t, Y_c and the
+              contraction are composite values taken as given)
+zylon  (Zylon HM)
+    E1 327 GPa              [chen2024] fibre value at 77 K (room temperature: 270 GPa [toyobo-zylon]; Zylon AS: 180 GPa)
+    strength 5.8 GPa        [toyobo-zylon]
+    E2 2.7, G23 1.3 GPa     EST. (transverse fibre values of PBO are not published)
+    nu12 0.30               EST.
+    eta_t 0.74              [huang2002] (strength translation of Zylon/epoxy)
+    Y_t 18.5, Y_c 124.5 MPa [chen2024] Table 1: Zylon/epoxy UD composite, vf 0.53 (their epoxy is not Stycast 1266).  Y_t: measured at
+                            213 K and EXTRAPOLATED to 77 K; Y_c: DEDUCED by a linear fit to 77 K.  Y_t is defined there as the stress
+                            at which the curve leaves the linear range (damage onset), not the stress at rupture.
+                            The longitudinal modulus 173.3 GPa at vf 0.53 quoted there is taken from their ref. [20].
+    contraction -0.10 / +0.8 %  EST. (PBO CTE -6e-6/K [toyobo-zylon]; across: between carbon/epoxy and neat epoxy)
+carbon_t700  (Toray T700G)
+    E1, strength            [toray-t700g]
+    Y_t 65.6 MPa            [qi2025] T700/epoxy at ~90 K
+    Y_c 255 MPa             [koerber2010] IM7-8552 carbon/epoxy (other carbon fibre, room temperature)
+    E2 15, G23 5.5, nu12, eta_t 0.69, contraction 0.0 / 0.5 %   EST.
+carbon_t1000  (Toray T1000G)
+    E1, strength            [toray-t1000g]
+    Y_t, Y_c, E2, G23, eta_t, contraction   copied from carbon_t700 (no own data found)
+s2glass  (AGY S-2)
+    E1, strength            [agy-s2]
+    Y_t 75.2, Y_c 186 MPa   [torabizadeh2013] glass/epoxy at -60 C, [walsh1995] UD glass/epoxy at low temperature
+    eta_t 0.65, contraction 0.15 / 0.7 %   EST. (contraction by analogy with G-10CR [nist-cryo])
+
+
+other.csv
+---------
+stycast1266   E 4.5 GPa [hashimoto1980] (77 K, quoted in [hicks2014]); nu 0.35 EST.; contraction 1.035 % [swift1979]
+kapton        E 4.3 GPa, nu 0.28 [hughes1975] (Kapton H film at -195 C); contraction in-plane 0.40 % [nist-cryo], across 0.8 % EST.
+steel304      E 214 GPa (77 K) and contraction 0.28 % [nist-cryo]; nu 0.29 standard value
+
+
+wires.csv
+---------
+mr24          [supercon-mr24]: 1.25 mm bare; Kapton 25 um per side (lab coil, 1.30 mm insulated)
+flat_153x085  Excel: 1.53 x 0.85 mm, curved short sides; edge radius 0.85 mm and insulation 25 um 
+
+
+constants in the code (not in the CSV files)
+--------------------------------------------
+copper c_p(T) curve           circuit.py, standard copper data (e.g. [nist-cryo], OFHC copper)
+magnetoresistance of copper   circuit.py, Kohler-plot fit of copper [nist-cryo] (copper magnetoresistance)
+304 resistivity 5.0e-7 Ohm m at 77 K (shell eddy currents)   EST. (~7.2e-7 at 293 K)
+r-z Poisson ratio of the composites 0.35 (fem.py)            EST.
+bolted frame (prestress.py: G-10 plates, Stycast blocks, M6 steel bolts)   ASSUMED lab frame
+    plate_contraction 0.71 %   value used in the thesis; this is the 4 K value.  NIST fit for G-10CR, normal direction [nist-cryo]:
+                               (L - L293)/L293 x 1e5 = -719.8 + 0.4455 T + 7.505e-3 T^2 - 2.219e-6 T^3  ->  0.642 % at 77 K
+                               (Frame(plate_contraction=0.00642), GUI: end-plate frame)
+skin effect (skin.py)          no extra material data: resistivity, rho(T), magnetoresistance and c_p(T) as for the uniform
+                               current; verified against the Bessel solutions of a round wire (examples/run_verification.py)
+circuit: C 1580 uF, R_ext 13.7 mOhm (bank + cables), L_ext 2.8 uH, L_coil(6x10) 21 uH  (measured); resistance reading of the cold coil 6.9 mOhm at 77 K incl. 2.5 mOhm leads
+
+
+REFERENCES
+==========
+[chen2024]        S. Chen et al., Mechanical Behaviors of Polymer-Based Composite Reinforcements within High-Field Pulsed Magnets,
+                  Polymers 16 (2024) 722, doi:10.3390/polym16050722   [OA]  https://www.mdpi.com/2073-4360/16/5/722
+[huang2002]       Y. K. Huang, P. H. Frings, E. Hennes, Mechanical properties of Zylon/epoxy composite, Composites Part B 33 (2002)
+                  109-115   [paywall]
+[toyobo-zylon]    Toyobo Co., Zylon (PBO fiber) technical information   https://hamilon.hayami.co.jp/en/products/super_cord/zylon.html
+[hashimoto1980]   T. Hashimoto, A. Ikushima, Mechanical properties of Stycast-1266 at low temperatures, Rev. Sci. Instrum. 51
+                  (1980) 378-379, doi:10.1063/1.1136224   [paywall]
+[hicks2014]       C. W. Hicks et al., Piezoelectric-based apparatus for strain tuning, Rev. Sci. Instrum. 85 (2014) 065003
+                  [OA]  https://arxiv.org/pdf/1403.4368
+[swift1979]       D. W. Swift, R. E. Packard, Thermal contraction of Stycast 1266 (and other materials), Cryogenics 19 (1979) 362
+                  (1.035 % from 293 to 77 K; title as cited in low-temperature compilations, e.g. slazav.xyz/lt/lt_mat.htm)
+[hughes1975]      E. J. Hughes, J. L. Rutherford, Determination of mechanical properties of polymer film materials, NASA CR-147115
+                  (1975)   [OA]  https://ntrs.nasa.gov/citations/19760015291
+[supercon-mr24]   Supercon Inc., NbTi superconducting wires   https://www.supercon-wire.com/content/nbti-superconducting-wires
+[lu2025]          J. Lu et al., Characterization of NbTi wires for the electron-ion collider project, arXiv:2506.05004 (2025)
+                  [OA]  https://arxiv.org/pdf/2506.05004
+[nbs29]           R. J. Corruccini, J. J. Gniewek, Thermal expansion of technical solids at low temperatures, NBS Monograph 29 (1961)
+                  (copper 0.302 % from 293 to 80 K)
+[nist-cryo]       NIST, Cryogenic material properties (304 stainless, copper, G-10CR, Kapton; incl. the copper Kohler plot)
+                  [OA]  https://trc.nist.gov/cryogenics/materials/materialproperties.htm
+                  https://trc.nist.gov/cryogenics/Papers/Material_Properties/2000-Cryogenic_Material_Properties_Database.pdf
+[toray-t700g]     Toray Composite Materials America, T700G technical data sheet
+                  [OA]  https://www.toraycma.com/wp-content/uploads/T700G-Technical-Data-Sheet-1.pdf
+[toray-t1000g]    Toray Composite Materials America, T1000G data sheet
+                  [OA]  https://www.toraycma.com/wp-content/uploads/T1000G-Data-Sheet_02.16.2024.pdf
+[agy-s2]          AGY, S-2 Glass fiber technical data   [OA]  https://www.agy.com/wp-content/uploads/2024/04/C-630-Miscellaneous-S-2-Bulk-Fiber.pdf
+[qi2025]          L. Qi et al., Investigation of Cryogenic Mechanical Performance of Epoxy Resin and Carbon Fibre-Reinforced Polymer
+                  Composites for Cryo-Compressed Hydrogen Storage Onboard Gas Vessels, Polymers 17 (2025) 2296,
+                  doi:10.3390/polym17172296   [OA]  https://www.mdpi.com/2073-4360/17/17/2296
+[koerber2010]     H. Koerber, J. Xavier, P. P. Camanho, High strain rate characterisation of unidirectional carbon-epoxy IM7-8552 in
+                  transverse compression and in-plane shear using digital image correlation, Mech. Mater. 42 (2010) 1004-1019  [paywall]
+[torabizadeh2013] M. A. Torabizadeh, A. Fereidoon, Progressive Failure Analysis of Glass/Epoxy Composites at Low Temperatures, in:
+                  Materials Science - Advanced Topics, IntechOpen (2013)   [OA]  https://www.intechopen.com/chapters/44942
+[walsh1995]       R. P. Walsh, J. D. McColskey, R. P. Reed, Low temperature properties of a unidirectionally reinforced epoxy
+                  fibreglass composite, Cryogenics 35(11) (1995)   [paywall]
+[han2018]         K. Han et al., Alumina Particle Reinforced Cu Matrix Conductors, IEEE Trans. Appl. Supercond. 28 (2018) 7000305,
+                  doi:10.1109/TASC.2018.2795587
+[blaschke2024]    D. N. Blaschke, J. S. Carpenter, A. Hunter, Predicting Electrical Conductivity in Bi-Metal Composites, Materials 17
+                  (2024) 5049   [OA]  https://www.mdpi.com/1996-1944/17/20/5049
+[gaganov2006]     A. Gaganov, J. Freudenberger, E. Botcharova, L. Schultz, Effect of Zr additions on the microstructure, and the
+                  mechanical and electrical properties of Cu-7 wt.% Ag alloys, Mater. Sci. Eng. A 437 (2006) 313-322   [paywall]
+[freudenberger2010] J. Freudenberger et al., Mater. Sci. Eng. A 527 (2010) 2004-2013 (Cu-Ag-Zr; title not confirmed)
+[halpin1976]      J. C. Halpin, J. L. Kardos, The Halpin-Tsai equations: A review, Polym. Eng. Sci. 16 (1976) 344-352
+[chamis1983]      C. C. Chamis, Simplified composite micromechanics equations for hygral, thermal and mechanical properties,
+                  NASA TM-83320 (1983)   [OA]  https://ntrs.nasa.gov/citations/19830011546

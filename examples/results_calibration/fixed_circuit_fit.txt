@@ -1,0 +1,18 @@
+Measured circuit fixed (L_coil 21 uH, L_ext 2.8 uH, R_ext 13.7 mOhm; R reading 6.9 mOhm at 77 K incl. 2.5 mOhm leads); fitted: factors on the magnetoresistance, on the shell conductivity (eddy currents), on the heat capacity, and the trigger offset
+
+=== L_coil 21 uH, L_ext 2.8 uH, R_ext 13.7 mOhm fixed; skin=True; fit ['mr_scale', 'eddy_scale', 'heat_scale', 't_shift'] to traces + R after (w_R 0.3) (45 evaluations, 1114 s)
+  model: skin effect, magnetoresistance; coil R from the measured R_ref 6.90 mOhm at 77 K
+  fitted:
+    mr_scale            0.3763 +- nan x NIST Kohler Cu
+    eddy_scale       4.378e-05 +- nan x conductivity of the 304 shell (0 = no eddy currents)
+    heat_scale           1.037 +- nan x c_p(Cu) of the whole wire
+    t_shift              2.007 +- nan us
+  circuit: C 1.580 mF, L_ext 2.800 uH, R_ext 13.70 mOhm, coil L 21.000 uH (computed 19.374), coil R(293 K) 34.71 mOhm, rho_shell 5000000 nOhm m, MR x0.38, R_lead 2.50 mOhm, heat capacity x1.037, shell eddy currents off
+  rms deviation of the current traces 1.13 % of I_peak, of R after 2.80 %
+  (measured times counted from the true start of the pulse: + t_shift)
+     V0 |  T0     T_end | I_peak model / meas      | t_peak model / meas | R after model / meas | trace rms
+    850 |  81.3  100.5 K |  5.888 /  5.972 kA (-1.40 %) |  276 /  274 us        |  10.19 /   9.70 mOhm |  1.36 %
+   1100 |  86.3  117.2 K |  7.589 /  7.652 kA (-0.82 %) |  278 /  278 us        |  12.54 /  12.40 mOhm |  1.14 %
+   1450 |  78.4  132.7 K |  9.975 /  9.958 kA (+0.18 %) |  279 /  282 us        |  14.72 /  15.20 mOhm |  0.95 %
+   1650 |  78.4  149.6 K | 11.320 / 11.216 kA (+0.93 %) |  279 /  279 us        |  17.08 /  17.30 mOhm |  0.87 %
+   1850 |  79.1  170.6 K | 12.652 / 12.430 kA (+1.79 %) |  279 /  278 us        |  20.02 /  19.90 mOhm |  1.25 %

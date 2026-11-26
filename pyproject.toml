@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "coilsim"
+version = "1.4.0"
+description = "Model of LN2-cooled pulsed coils: circuit pulse, field, Lorentz forces, axisymmetric FE stresses, safety factors; with a browser GUI"
+readme = "README.md"
+authors = [{name = "Felix Huber"}]
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22", "scipy>=1.9", "matplotlib>=3.6", "pandas>=1.5", "streamlit>=1.50"]
+
+[project.scripts]
+coilsim-gui = "coilsim.gui.launch:main"
+coilsim-dual-gui = "coilsim.gui.launch:main_dual"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+coilsim = ["data/*.csv", "data/*.txt"]

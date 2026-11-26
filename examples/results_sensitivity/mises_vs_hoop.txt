@@ -1,0 +1,12 @@
+Safety factors at 45 T, fine mesh: yielding of the copper in the hoop direction only (thesis) vs von Mises (default)
+
+round, no rest state             hoop : gap 0.376 crush 0.733 tension 0.197 fibre 0.989 Cu 2.881 eps_p 1.08% (39s)
+round, no rest state             mises: gap 0.426 crush 0.686 tension 0.422 fibre 0.795 Cu 2.317 eps_p 6.35% (129s)
+square, no rest state            hoop : gap 0.440 crush 0.822 tension 0.381 fibre 0.719 Cu 2.094 eps_p 1.56% (43s)
+square, no rest state            mises: gap 0.511 crush 0.751 tension 0.418 fibre 0.529 Cu 1.540 eps_p 6.02% (112s)
+flat, no rest state              hoop : gap 0.428 crush 0.805 tension 0.898 fibre 0.716 Cu 2.084 eps_p 1.55% (44s)
+flat, no rest state              mises: gap 0.482 crush 0.699 tension 0.650 fibre 0.504 Cu 1.468 eps_p 6.55% (124s)
+round, experiment (10 Nm, all)   hoop : gap 0.265 crush 1.027 tension 0.096 fibre 0.838 Cu 1.952 eps_p 1.69% | plate 51.3/42.1 kN (90s)
+round, experiment (10 Nm, all)   mises: gap 0.326 crush 0.785 tension 0.261 fibre 0.720 Cu 1.725 eps_p 7.45% | plate 50.6/38.6 kN (339s)
+
+[exited with code 0]

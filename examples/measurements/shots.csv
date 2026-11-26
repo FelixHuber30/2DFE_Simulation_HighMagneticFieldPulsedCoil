@@ -1,0 +1,32 @@
+file,V0_V,I_peak_A,R_before_mOhm,R_after_mOhm,R_after_check,R_after_used_mOhm,note
+2026-10-09-1457.csv,500.0,3552,,,,,
+2026-10-09-1500.csv,550.0,3902,,,,,
+2026-10-09-1503.csv,600.0,4254,,,,,
+2026-10-09-1506.csv,650.0,4601,,,,,
+2026-10-09-1508.csv,700.0,4948,,,,,
+2026-10-09-1510.csv,,-0,,,,,no pulse (trigger without discharge)
+2026-10-09-1514.csv,750.0,5290,7.5,9.1,ok,9.1,
+2026-10-09-1517.csv,800.0,5637,7.4,9.3,ok,9.3,
+2026-10-09-1520.csv,850.0,5972,7.5,9.7,ok,9.7,
+2026-10-09-1522.csv,900.0,6318,7.6,10,ok,10,
+2026-10-09-1525.csv,950.0,6655,7.6,10.4,ok,10.4,
+2026-10-09-1528.csv,1000.0,6995,7.6,10.9,ok,10.9,
+2026-10-09-1531.csv,1050.0,7324,7.8,11.2,ok,11.2,
+2026-10-09-1533.csv,1100.0,7652,8.2,12.4,ok,12.4,
+2026-10-09-1535.csv,1150.0,7981,8.6,12.9,ok,12.9,
+2026-10-09-1537.csv,1200.0,8309,8.9,13.4,late,14.20,R after read late (coil already cooling): replaced by the trend value
+2026-10-09-1539.csv,1200.0,8304,9.2,13.5,late,14.62,repeat of the previous voltage; R after read late (coil already cooling): replaced by the trend value
+2026-10-09-1542.csv,1250.0,8634,8.9,14.7,ok,14.7,
+2026-10-09-1544.csv,1300.0,8954,9.5,15.0,late,16.13,R after read late (coil already cooling): replaced by the trend value
+2026-10-09-1546.csv,1350.0,9269,9.7,15.5,late,17.02,R after read late (coil already cooling): replaced by the trend value
+2026-10-09-1551.csv,1400.0,9640,7.1,14.4,ok,14.4,
+2026-10-09-1556.csv,1450.0,9958,7.1,15.2,ok,15.2,
+2026-10-09-1601.csv,1500.0,10278,7.1,15.9,ok,15.9,
+2026-10-09-1605.csv,1550.0,10592,7.3,17.3,ok,17.3,
+2026-10-09-1609.csv,1600.0,10904,7.3,16.8,ok,16.8,
+2026-10-09-1614.csv,1650.0,11216,7.1,17.3,ok,17.3,
+2026-10-09-1619.csv,1700.0,11526,7.2,16.8,late,18.34,R after read late (coil already cooling): replaced by the trend value
+2026-10-09-1624.csv,1750.0,11828,7.1,17.3,late,18.76,R after read late (coil already cooling): replaced by the trend value
+2026-10-09-1629.csv,1800.0,12129,7.2,19.6,ok,19.6,
+2026-10-09-1634.csv,1850.0,12430,7.2,19.9,ok,19.9,"the list of R after had two more values (20.9, 21.3 mOhm) that could not be assigned to a shot"
+2026-10-09-1640.csv,1900.0,13420,7.2,,,,failed shot: no R after

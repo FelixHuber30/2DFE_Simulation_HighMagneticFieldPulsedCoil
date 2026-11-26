@@ -1,0 +1,4 @@
+key,role,name,E_GPa,nu,contraction_pct,contraction_across_pct,source (details: SOURCES.txt)
+stycast1266,matrix,Stycast 1266,4.5,0.35,1.035,,"Hashimoto 1980 (E, 77 K); contraction Swift & Packard 1979"
+kapton,insulation,Kapton HN,4.3,0.28,0.40,0.8,"Hughes 1975 (77 K); contraction in-plane 0.40 %, across 0.8 % EST."
+steel304,shell,304 stainless,214,0.29,0.28,,NIST cryogenic materials (77 K)

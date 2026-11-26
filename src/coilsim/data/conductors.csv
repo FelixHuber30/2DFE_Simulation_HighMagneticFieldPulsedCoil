@@ -1,0 +1,8 @@
+key,name,E_GPa,nu,yield_MPa,hardening_GPa,yield_points_MPa,slopes_GPa,elong_break_pct,density_kg_m3,rho293_nOhm_m,rho77_over_rho293,cp293_J_kgK,contraction_pct,source (details: SOURCES.txt)
+cu_nbti,"Cu-NbTi 7:1 (MR24), E 120 GPa",120,0.35,,,41.5 121.5 184 227.5 255 291.5 307 322 341,42.11 36.76 18.12 9.17 7.94 2.62 1.61 0.68 0.23,3.8,8590,19.46,0.12676,385,0.29,"law: Excel file (E 120 GPa); break strain Lu 2025 (77 K); rho/contraction: Cu 7/8 + NbTi (EST.)"
+cu_nbti_meas,"Cu-NbTi 7:1 (MR24), measured rho77/rho293",120,0.35,,,41.5 121.5 184 227.5 255 291.5 307 322 341,42.11 36.76 18.12 9.17 7.94 2.62 1.61 0.68 0.23,3.8,8590,19.46,0.1027,385,0.29,"law: Excel file (E 120 GPa); break strain Lu 2025 (77 K); rho77/rho293 MEASURED on the lab coil (43.61 / 4.36 mOhm at 300 / 77 K); rest as cu_nbti"
+cu_nbti_rom,"Cu-NbTi 7:1 (MR24), NbTi elastic above 1.4 % strain",120,0.35,,,41.5 121.5 184 227.5 255 291.5 344 435,42.11 36.76 18.12 9.17 7.94 10.4 4.8 4.8,3.8,8590,19.46,0.12676,385,0.29,"law: group curve up to 1.4 % strain, above it rule of mixtures with the NbTi of Lu 2025 (see SOURCES.txt); break strain Lu 2025 (77 K); rho/contraction: Cu 7/8 + NbTi (EST.)"
+glidcop_al15,GlidCop AL-15,130,0.33,569,1.5,,,5,8900,18.74,0.19,385,0.30,Han 2018 (77 K); contraction EST. (as copper)
+glidcop_al60,GlidCop AL-60,130,0.33,655,1.5,,,4,8800,21.0,0.23,385,0.30,Han 2018 (77 K); contraction EST. (as copper)
+cunb,Cu-18Nb,125,0.33,1000,2,,,2,8800,24.6,0.233,380,0.28,Blaschke 2024; hardening and contraction EST.
+cuag,Cu-7Ag-Zr,125,0.33,1000,2,,,1.6,9000,28.7,0.25,380,0.30,Gaganov 2006 / Freudenberger 2010 (RT); 77 K and hardening EST.
