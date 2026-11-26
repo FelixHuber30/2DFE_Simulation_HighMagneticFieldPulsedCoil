@@ -1,6 +1,6 @@
 # coilsim — model of LN2-cooled pulsed coils
 
-Written for the bachelor thesis *Mechanical analysis of a high magnetic field pulsed coil* (Felix Huber, University of Zurich).
+Written for the bachelor thesis *Mechanical analysis of a high magnetic field pulsed coil.
 
 For a coil design you enter yourself, coilsim calculates:
 - the capacitor-bank pulse I(t) with adiabatic copper heating, R(T), magnetoresistance, optional skin effect and shell eddy currents;
@@ -23,7 +23,7 @@ The defaults reproduce the measured laboratory coil (6 layers × 10 turns, MR24 
 | magnetoresistance | on (Kohler, copper) | |
 | shell eddy currents | off | they make the fit worse |
 | skin effect | on for the best match (≈1.2 % rms on the traces), off for speed | |
-| copper yielding | von Mises (J2) | `plasticity="hoop"` reproduces the tables of the thesis |
+| copper yielding | von Mises (J2) | `plasticity="hoop"` uses only yielding in hoop direction
 
 ## Install
 
