@@ -1,4 +1,4 @@
-# coilsim — model of LN2-cooled pulsed coils
+# coilsim — model of pulsed coils
 
 Written for the bachelor thesis *Mechanical analysis of a high magnetic field pulsed coil.
 
